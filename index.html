@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindIt Campus — University Digital Lost &amp; Found Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary-900: #1e3a8a;
+      --primary-600: #2563eb;
+      --primary-500: #3b82f6;
+      --primary-100: #dbeafe;
+      --primary-50: #eff6ff;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      font-family: var(--font-sans);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary-600); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22); }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-navy { background: var(--primary-900); color: #ffffff; }
+    .btn-navy:hover:not(:disabled) { background: #172554; }
+    .btn-emerald { background: var(--emerald-600); color: #ffffff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2); }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-outline { background: var(--bg-card); color: var(--text-main); border-color: var(--border-medium); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-subtle); color: var(--text-main); }
+    .btn-danger-outline { background: var(--rose-50); color: var(--rose-600); border-color: var(--rose-100); }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--rose-100); }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-900));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); }
+    .version-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-50);
+      color: var(--primary-600);
+      border: 1px solid var(--primary-100);
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill-unclaimed { background: var(--primary-50); color: var(--primary-600); border-color: var(--primary-100); }
+    .pill-pending { background: var(--amber-50); color: var(--amber-600); border-color: var(--amber-100); }
+    .pill-returned { background: var(--emerald-50); color: var(--emerald-600); border-color: var(--emerald-100); }
+    .pill-locked { background: var(--rose-50); color: var(--rose-600); border-color: var(--rose-100); }
+
+    /* Auth Status Strip */
+    .auth-strip {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mode-guest { background: var(--amber-50); color: var(--amber-600); border: 1px solid var(--amber-100); }
+    .mode-student { background: var(--primary-50); color: var(--primary-600); border: 1px solid var(--primary-100); }
+    .mode-staff { background: var(--emerald-50); color: var(--emerald-600); border: 1px solid var(--emerald-100); }
+
+    /* Hero Choice Cards */
+    .hero-section { padding: 36px 0 24px; text-align: center; }
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--primary-50);
+      color: var(--primary-600);
+      border: 1px solid var(--primary-100);
+      margin-bottom: 14px;
+    }
+    .hero-title { font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .hero-sub { color: var(--text-secondary); font-size: 15px; max-width: 560px; margin: 0 auto 30px; }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      max-width: 880px;
+      margin: 0 auto 24px;
+      text-align: left;
+    }
+    .choice-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .choice-card:hover { transform: translateY(-4px); border-color: var(--primary-500); }
+    .choice-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .choice-list { list-style: none; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+    .choice-list li { display: flex; align-items: center; gap: 8px; }
+
+    /* Staff Callout & Info Banner */
+    .staff-callout {
+      max-width: 880px;
+      margin: 0 auto 18px;
+      background: var(--primary-50);
+      border: 1px solid var(--primary-100);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+    .custody-info-grid {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sub-Navigation Bar */
+    .subnav-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin: 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg-subtle); padding: 4px; border-radius: 12px; }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active { background: var(--primary-600); color: #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25); }
+
+    /* Stats & Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .stat-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; margin-top: 2px; }
+
+    .filter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 768px) { .filter-row { grid-template-columns: 1fr; } }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .item-thumb {
+      height: 120px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .blur-layer { filter: blur(6px); user-select: none; }
+    .blur-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .item-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .meta-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--text-secondary); margin-top: 8px; }
+    .meta-row { display: flex; align-items: flex-start; gap: 7px; }
+
+    /* OCR Banner */
+    .ocr-banner {
+      background: linear-gradient(135deg, var(--emerald-50), var(--primary-50));
+      border: 1px solid var(--emerald-100);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ocr-tag {
+      display: inline-block;
+      background: var(--primary-900);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .ocr-text { font-size: 13.5px; color: var(--text-main); }
+
+    /* Workspace Card (Found Item & Staff Desk) */
+    .workspace-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .field-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .routing-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-subtle);
+      font-size: 13px;
+    }
+    .routing-lab { background: var(--primary-50); border-color: var(--primary-100); color: var(--primary-900); }
+    .routing-central { background: var(--amber-50); border-color: var(--amber-100); color: #78350f; }
+
+    /* Staff Ticket Row & Student ID Card Preview */
+    .staff-ticket {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .student-id-card {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 440px;
+    }
+    .student-avatar {
+      width: 54px;
+      height: 62px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.2);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin: auto;
+    }
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-page);
+    }
+    .modal-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .otp-box {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-100);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .otp-digits {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px dashed var(--amber-600);
+      color: var(--primary-900);
+    }
+
+    /* Toasts */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      width: calc(100% - 40px);
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--primary-500);
+    }
+    .toast-emerald { border-left-color: var(--emerald-500); }
+    .toast-amber { border-left-color: #f59e0b; }
+    .toast-rose { border-left-color: #f43f5e; }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+      padding: 16px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="brand-title">FindIt Campus</span>
+            <span class="version-badge">v2.0</span>
+          </div>
+          <p style="font-size: 11.5px; color: var(--text-muted);">REVA University Digital Lost &amp; Found Portal</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <button type="button" id="header-watch-btn" class="btn btn-outline" onclick="switchView('lost')">
+          <span>Watch Alerts</span>
+          <span id="watch-count-badge" style="background: var(--amber-100); color: var(--amber-600); padding: 1px 7px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px;">2</span>
+        </button>
+        <button type="button" id="header-login-btn" class="btn btn-navy" onclick="openLoginModal('student')">Login</button>
+        <div id="header-user-pill" class="hidden" style="display: flex; align-items: center; gap: 8px;">
+          <span id="header-user-label" style="font-size: 12.5px; font-weight: 700; color: var(--primary-900); background: var(--primary-50); padding: 7px 12px; border-radius: 10px; border: 1px solid var(--primary-100);"></span>
+          <button type="button" class="btn btn-ghost" onclick="logoutUser()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="flex: 1;">
+
+    <!-- Auth Status Strip -->
+    <div class="auth-strip">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <span id="auth-mode-badge" class="mode-pill mode-guest">● Guest Browsing Mode</span>
+        <span id="auth-mode-desc" style="font-size: 13px; color: var(--text-secondary);">
+          Students &amp; Faculty can report or claim items; Custodians can log in to verify physical ID handovers and close tickets.
+        </span>
+      </div>
+      <div id="auth-strip-actions" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="openLoginModal('student')">Campus SSO Login (Student / Faculty / Custodian) &rarr;</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: TWO-CHOICE LANDING PAGE                                     -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="hero-section">
+      <span class="hero-tag">Campus-Wide Digital Lost &amp; Found</span>
+      <h1 class="hero-title">How can FindIt Campus help you today?</h1>
+      <p class="hero-sub">Select whether you are searching for a misplaced belonging or logging an item you found on campus.</p>
+
+      <div class="choice-grid">
+        <!-- Card 1: I Lost Something -->
+        <div class="choice-card">
+          <div>
+            <div class="choice-icon" style="background: var(--primary-50); color: var(--primary-600);">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">I Lost Something</h2>
+            <p style="font-size: 13.5px; color: var(--text-secondary);">Browse verified items turned in across campus blocks, check instant OCR ID matches, or create a Watch Alert.</p>
+            <ul class="choice-list">
+              <li><span style="color: var(--primary-600); font-weight: 800;">✓</span> Search by item name, campus block, or holding lab</li>
+              <li><span style="color: var(--primary-600); font-weight: 800;">✓</span> 4-attempt ownership verification &amp; 2-step handover</li>
+              <li><span style="color: var(--primary-600); font-weight: 800;">✓</span> Subscribe to "Notify Me" keyword Watch Alerts</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="switchView('lost')">Find My Lost Belonging &rarr;</button>
+        </div>
+
+        <!-- Card 2: I Found Something -->
+        <div class="choice-card">
+          <div>
+            <div class="choice-icon" style="background: var(--emerald-50); color: var(--emerald-600);">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </div>
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">I Found Something</h2>
+            <p style="font-size: 13.5px; color: var(--text-secondary);">Log a found item in seconds. Type where you found it and get smart drop-off routing to a Block Lab or Central Office.</p>
+            <ul class="choice-list">
+              <li><span style="color: var(--emerald-600); font-weight: 800;">✓</span> Smart drop-off suggestion (Block Lab vs. Central Office)</li>
+              <li><span style="color: var(--emerald-600); font-weight: 800;">✓</span> Privacy Auto-Blur &amp; OCR Student ID auto-notification</li>
+              <li><span style="color: var(--emerald-600); font-weight: 800;">✓</span> Conditional identifier checks &amp; Karma Points</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-emerald" style="width: 100%; padding: 12px;" onclick="switchView('found')">Report &amp; Submit Found Item &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Custody Staff Quick Entry -->
+      <div class="staff-callout">
+        <div>
+          <h3 style="font-size: 14.5px; font-weight: 800; color: var(--primary-900);">Are you a Lab Custodian or Lost &amp; Found Desk Officer?</h3>
+          <p style="font-size: 12.5px; color: var(--text-secondary);">Log in as a Custodian to view items held at your desk, verify claimant ID cards, and manage handovers.</p>
+        </div>
+        <button type="button" class="btn btn-navy" onclick="switchView('staff')">Open Custodian Dashboard &rarr;</button>
+      </div>
+
+      <!-- Two-Tier Custody Routing Policy Summary -->
+      <div class="custody-info-grid">
+        <div>
+          <h4 style="font-size: 13.5px; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">Found Inside an Academic Block?</h4>
+          <p style="font-size: 12.5px; color: var(--text-secondary);">Submit the item to that block's <strong>designated nodal lab</strong> (e.g., Block 1 CSE Lab 1, Block 2 ECE Lab 201) for quick between-class pickup.</p>
+        </div>
+        <div>
+          <h4 style="font-size: 13.5px; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">Found Outside / Common Campus Areas?</h4>
+          <p style="font-size: 12.5px; color: var(--text-secondary);">Items found near canteens, grounds, gates, or parking lots go directly to the <strong>Central Campus Lost &amp; Found Office</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SHARED SUB-NAVIGATION FOR INNER VIEWS                               -->
+    <!-- =================================================================== -->
+    <div id="inner-subnav" class="subnav-bar hidden">
+      <button type="button" id="subnav-back-btn" class="btn btn-ghost" style="padding: 6px 10px;" onclick="switchView('home')">&larr; Back to Mode Selection</button>
+      <div id="subnav-tabs" class="tab-group">
+        <button type="button" id="tab-lost" class="tab-btn active" onclick="switchView('lost')">I Lost Something</button>
+        <button type="button" id="tab-found" class="tab-btn" onclick="switchView('found')">I Found Something</button>
+        <button type="button" id="tab-staff" class="tab-btn" onclick="switchView('staff')">Custodian Desk</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: "I LOST SOMETHING" DASHBOARD                                -->
+    <!-- =================================================================== -->
+    <section id="view-lost" class="hidden">
+      <!-- Dynamic OCR Match / Step 2 Collection Confirmation Banner -->
+      <div id="ocr-banner" class="ocr-banner hidden">
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; color: var(--primary-600); flex-shrink: 0; border: 1px solid var(--border-light);">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div id="ocr-banner-text-wrap">
+            <span id="ocr-banner-tag" class="ocr-tag">OCR ID Card Auto-Match</span>
+            <p id="ocr-banner-msg" class="ocr-text"></p>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('ocr-banner').classList.add('hidden')">Dismiss</button>
+          <button type="button" id="ocr-claim-btn" class="btn btn-emerald">Verify &amp; Claim ID &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Telemetry Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Logged</div>
+            <div id="stat-total" class="stat-val" style="color: var(--text-main);">5</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Unclaimed Ready</div>
+            <div id="stat-unclaimed" class="stat-val" style="color: var(--primary-600);">5</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">In Handover Process</div>
+            <div id="stat-pending" class="stat-val" style="color: var(--amber-600);">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Returned &amp; Closed</div>
+            <div id="stat-returned" class="stat-val" style="color: var(--emerald-600);">14</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="filter-card">
+        <div class="filter-row">
+          <input id="search-input" type="text" class="input" oninput="renderItems()" placeholder="Search by item name, brand, block, or lab (e.g., Casio, Block 2, Central)..." />
+          <select id="category-filter" class="select" onchange="renderItems()">
+            <option value="All">Category: All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="ID Cards">ID Cards</option>
+            <option value="Bags & Wallets">Bags &amp; Wallets</option>
+            <option value="Stationery">Stationery</option>
+          </select>
+          <select id="custody-filter" class="select" onchange="renderItems()">
+            <option value="All">Custody: All Drop-Offs</option>
+            <option value="Block Lab">Block Designated Labs</option>
+            <option value="Central Office">Central Lost &amp; Found Office</option>
+          </select>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px;">
+          <div class="tab-group">
+            <button type="button" id="status-tab-All" class="tab-btn active" onclick="setStatusTab('All')">All Items</button>
+            <button type="button" id="status-tab-Unclaimed" class="tab-btn" onclick="setStatusTab('Unclaimed')">Unclaimed Only</button>
+            <button type="button" id="status-tab-Returned" class="tab-btn" onclick="setStatusTab('Returned')">Returned</button>
+          </div>
+          <span id="showing-count" style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">Showing 5 items</span>
+        </div>
+      </div>
+
+      <!-- Items Grid -->
+      <div id="items-grid" class="items-grid"></div>
+
+      <!-- Watch Alerts Widget -->
+      <div class="workspace-card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px;">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 800;">"Notify Me" Watch Alerts</h3>
+            <p style="font-size: 12.5px; color: var(--text-secondary);">Receive an instant alert toast whenever a newly reported found item matches your keywords.</p>
+          </div>
+          <form onsubmit="handleAddWatchAlert(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input id="watch-keyword-input" type="text" class="input" style="width: 230px;" placeholder="e.g., Blue Backpack, Titan Watch" required />
+            <button type="submit" class="btn btn-navy">+ Add Alert</button>
+          </form>
+        </div>
+        <div id="watch-alerts-chips" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: "I FOUND SOMETHING" WORKSPACE                               -->
+    <!-- =================================================================== -->
+    <section id="view-found" class="hidden">
+      <div class="workspace-card">
+        <div style="margin-bottom: 18px;">
+          <span class="pill pill-returned" style="margin-bottom: 6px;">Two-Tier Custody Routing &amp; Good Samaritan Karma</span>
+          <h2 style="font-size: 20px; font-weight: 800;">Report &amp; Submit a Found Item</h2>
+          <p style="font-size: 13px; color: var(--text-secondary);">Enter the item details and where you found it. We will automatically suggest the nearest Block Designated Lab or the Central Office.</p>
+        </div>
+
+        <form onsubmit="handleFoundWorkspaceSubmit(event)">
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Item Title / Description *</label>
+              <input id="fw-title" type="text" class="input" required placeholder="e.g., Boat Rockerz 450 Headphones, Blue File" />
+            </div>
+            <div>
+              <label class="field-label">Category *</label>
+              <select id="fw-category" class="select">
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards">ID Cards</option>
+                <option value="Bags & Wallets">Bags &amp; Wallets</option>
+                <option value="Stationery">Stationery</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Where on Campus Did You Find It? *</label>
+              <input id="fw-location" type="text" class="input" required oninput="updateRoutingPreview()" placeholder="e.g., Block 2 Room 204 or Near Main Canteen" />
+            </div>
+            <div>
+              <label class="field-label">Designated Custody Drop-Off Point *</label>
+              <select id="fw-custody-select" class="select">
+                <option value="Block 1 Designated Lab — CSE Lab 1 (Ground Floor)">Block 1 Designated Lab — CSE Lab 1 (Ground Floor)</option>
+                <option value="Block 2 Designated Lab — ECE Lab 201 (1st Floor)">Block 2 Designated Lab — ECE Lab 201 (1st Floor)</option>
+                <option value="Block 3 Designated Lab — CAD/CAM Lab 102">Block 3 Designated Lab — CAD/CAM Lab 102</option>
+                <option value="Block 4 Designated Lab — Physics & Chemistry Lab 105">Block 4 Designated Lab — Physics &amp; Chemistry Lab 105</option>
+                <option value="Central Campus Lost & Found Office (Admin Block Ground Floor)">Central Campus Lost &amp; Found Office (Admin Block Ground Floor)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Smart Routing Banner -->
+          <div id="routing-preview-box" class="routing-box">
+            <strong>Smart Drop-Off Suggestion:</strong> Start typing where you found the item above to see whether it routes to a <strong>Block Designated Lab</strong> or the <strong>Central Lost &amp; Found Office</strong>.
+          </div>
+
+          <!-- Privacy Auto-Blur Option -->
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 16px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 700;">Enable Privacy Auto-Blur on Thumbnail</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">Hides sensitive ID card numbers, barcodes, or serials from public browsing.</div>
+            </div>
+            <input id="fw-blur" type="checkbox" checked style="width: 18px; height: 18px; cursor: pointer;" />
+          </div>
+
+          <!-- Conditional Significant Marks / Identifiers Choice -->
+          <div style="padding: 16px; border: 1px solid var(--border-light); border-radius: 14px; background: var(--bg-page); margin-bottom: 18px;">
+            <label class="field-label" style="margin-bottom: 10px;">Does this item have any significant marks, stickers, or identifiers? *</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" id="btn-id-no" class="btn btn-primary" onclick="setFwHasIdentifiers(false)">No Identifiers (Brand-New / Generic)</button>
+              <button type="button" id="btn-id-yes" class="btn btn-outline" onclick="setFwHasIdentifiers(true)">Yes, Has Significant Marks / Identifiers</button>
+            </div>
+
+            <!-- Hidden unless "Yes" is selected -->
+            <div id="fw-identifier-fields" class="hidden" style="margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border-medium); display: flex; flex-direction: column; gap: 12px;">
+              <div>
+                <label class="field-label">Secret Verification Question for Owner *</label>
+                <input id="fw-question" type="text" class="input" placeholder="e.g., What sticker is on the back cover, or what is the keychain?" />
+              </div>
+              <div>
+                <label class="field-label">Expected Answer Keyword(s) * <span style="font-weight: 400; color: var(--text-muted);">(comma-separated)</span></label>
+                <input id="fw-keywords" type="text" class="input" placeholder="e.g., nasa, batman, blue sticker" />
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-outline" onclick="switchView('home')">Cancel</button>
+            <button type="submit" class="btn btn-emerald">Submit Found Item (+15 Karma Points)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: CUSTODIAN DESK PANEL                                        -->
+    <!-- =================================================================== -->
+    <section id="view-staff" class="hidden">
+      <div class="workspace-card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
+          <div>
+            <span class="pill pill-returned" style="margin-bottom: 6px;">Custodian Verification &amp; 2-Step Handover</span>
+            <h2 style="font-size: 20px; font-weight: 800;">Custodian Handover &amp; Verification Desk</h2>
+            <p id="staff-desk-subtitle" style="font-size: 13px; color: var(--text-secondary);">Inspect submitted items, verify claimant REVA ID cards when claimed, and release/close tickets.</p>
+          </div>
+          <select id="staff-desk-filter" class="select" style="max-width: 320px;" onchange="renderStaffDesk()">
+            <option value="All">All Campus Holding Desks</option>
+            <option value="Block 1 Designated Lab — CSE Lab 1 (Ground Floor)">Block 1 — CSE Lab 1</option>
+            <option value="Block 2 Designated Lab — ECE Lab 201 (1st Floor)">Block 2 — ECE Lab 201</option>
+            <option value="Block 3 Designated Lab — CAD/CAM Lab 102">Block 3 — CAD/CAM Lab 102</option>
+            <option value="Central Campus Lost & Found Office (Admin Block Ground Floor)">Central Lost &amp; Found Office</option>
+          </select>
+        </div>
+
+        <div id="staff-tickets-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+      <span><strong>FindIt Campus v2.0</strong> — REVA University Design Thinking Prototype</span>
+      <span>Two-Tier Custody • REVA SSO (`@reva.edu.in`) • 4-Attempt Verification • 2-Step Handover</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: REVA UNIVERSITY CAMPUS SSO LOGIN MODAL (3 ROLES)             -->
+  <!-- ===================================================================== -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="login-modal-title" style="font-size: 16px; font-weight: 800;">REVA Campus SSO Login</h3>
+          <p id="login-modal-sub" style="font-size: 12px; color: var(--text-secondary);">Select your role and sign in with your @reva.edu.in email</p>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding: 6px 10px;" onclick="closeLoginModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="tab-group" style="width: 100%;">
+          <button type="button" id="login-tab-student" class="tab-btn active" style="flex: 1;" onclick="setLoginRole('student')">Student</button>
+          <button type="button" id="login-tab-faculty" class="tab-btn" style="flex: 1;" onclick="setLoginRole('faculty')">Faculty</button>
+          <button type="button" id="login-tab-custodian" class="tab-btn" style="flex: 1;" onclick="setLoginRole('custodian')">Custodian</button>
+        </div>
+
+        <form onsubmit="handleLoginSubmit(event)" style="display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <label class="field-label">Full Name *</label>
+            <input id="login-name" type="text" class="input" required placeholder="Enter your full name" />
+          </div>
+
+          <div>
+            <label id="login-id-label" class="field-label">SRN / Registration Number *</label>
+            <input id="login-id" type="text" class="input" style="font-family: var(--font-mono); text-transform: uppercase;" required placeholder="e.g., R25EF001" />
+          </div>
+
+          <div>
+            <label class="field-label">REVA University Email ID *</label>
+            <input id="login-email" type="email" class="input" required placeholder="e.g., yourname@reva.edu.in" oninput="document.getElementById('login-email-error').classList.add('hidden')" />
+            <p id="login-email-error" class="hidden" style="color: var(--rose-600); font-size: 12px; font-weight: 700; margin-top: 5px;">
+              Not a valid email. Login with your college email.
+            </p>
+          </div>
+
+          <div id="login-staff-desk-wrap" class="hidden">
+            <label class="field-label">Assigned Lab / Custody Desk *</label>
+            <select id="login-staff-desk" class="select">
+              <option value="All">All Campus Holding Desks (Central Supervisor)</option>
+              <option value="Block 1 Designated Lab — CSE Lab 1 (Ground Floor)">Block 1 Designated Lab — CSE Lab 1</option>
+              <option value="Block 2 Designated Lab — ECE Lab 201 (1st Floor)">Block 2 Designated Lab — ECE Lab 201</option>
+              <option value="Block 3 Designated Lab — CAD/CAM Lab 102">Block 3 Designated Lab — CAD/CAM Lab 102</option>
+              <option value="Central Campus Lost & Found Office (Admin Block Ground Floor)">Central Campus Lost &amp; Found Office</option>
+            </select>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+            <button type="button" class="btn btn-outline" onclick="closeLoginModal()">Cancel</button>
+            <button type="submit" id="login-submit-btn" class="btn btn-primary">Sign In with Campus SSO &rarr;</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: 4-ATTEMPT OWNERSHIP VERIFICATION & 2-STEP CLAIM MODAL        -->
+  <!-- ===================================================================== -->
+  <div id="claim-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 16px; font-weight: 800;">Ownership Verification</h3>
+          <p id="claim-modal-item-title" style="font-size: 12px; color: var(--text-secondary);"></p>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding: 6px 10px;" onclick="closeClaimModal()">✕</button>
+      </div>
+
+      <!-- Step A: Verification Challenge -->
+      <div id="claim-step-challenge" class="modal-body">
+        <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-subtle); padding: 10px 14px; border-radius: 12px; font-size: 12px;">
+          <span id="claim-mode-label" style="font-weight: 700; color: var(--primary-900);">Blind Feature Verification</span>
+          <span id="claim-attempts-pill" class="pill pill-unclaimed">4 Attempts Left</span>
+        </div>
+
+        <div style="background: var(--primary-50); border: 1px solid var(--primary-100); border-radius: 14px; padding: 14px;">
+          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--primary-600); margin-bottom: 4px;">Secret Verification Prompt</div>
+          <p id="claim-question-text" style="font-size: 13.5px; font-weight: 600; color: var(--text-main);"></p>
+        </div>
+
+        <form onsubmit="handleVerifyAnswer(event)" style="display: flex; flex-direction: column; gap: 10px;">
+          <label class="field-label">Your Answer / Proof *</label>
+          <input id="claim-answer-input" type="text" class="input" required placeholder="Type your answer here..." />
+          <p id="claim-feedback-msg" class="hidden" style="color: var(--rose-600); font-size: 12.5px; font-weight: 700;"></p>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px;">
+            <button type="button" class="btn btn-ghost" style="font-size: 12px; padding: 6px 10px;" onclick="toggleDemoHint()">Show Demo Hint</button>
+            <button type="submit" class="btn btn-primary">Verify Ownership &rarr;</button>
+          </div>
+          <p id="claim-demo-hint" class="hidden" style="font-size: 12px; color: var(--text-secondary); background: var(--bg-subtle); padding: 8px 12px; border-radius: 10px;"></p>
+        </form>
+      </div>
+
+      <!-- Step B: Step 1 Complete — Awaiting Custodian ID Check -->
+      <div id="claim-step-otp" class="modal-body hidden">
+        <div class="otp-box">
+          <span class="pill pill-pending">Step 1 Complete • Awaiting Custodian ID Check</span>
+          <h4 style="font-size: 16px; font-weight: 800; color: var(--text-main);">Claim Request Sent to Holding Desk</h4>
+          <p style="font-size: 13px; color: var(--text-secondary);">
+            Your ownership verification passed! Please visit <strong id="otp-desk-name"></strong> with your physical REVA ID card (<strong id="claim-pass-srn" style="font-family: var(--font-mono);"></strong>). Once the custodian verifies your ID and releases the item, you will receive a prompt to confirm collection.
+          </p>
+          <div id="otp-code-display" class="otp-digits" style="font-size: 14px; letter-spacing: 0.04em;">PENDING CUSTODIAN RELEASE</div>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeClaimModal()">Done — Close Window</button>
+      </div>
+
+      <!-- Step C: 4-Attempt Rate-Limit Lockout -->
+      <div id="claim-step-locked" class="modal-body hidden">
+        <div style="background: var(--rose-50); border: 1px solid var(--rose-100); border-radius: 16px; padding: 18px; text-align: center;">
+          <span class="pill pill-locked" style="margin-bottom: 8px;">Online Claim Locked (4 Failed Attempts)</span>
+          <h4 style="font-size: 16px; font-weight: 800; color: var(--rose-600); margin-bottom: 6px;">In-Person Physical Proof Required</h4>
+          <p style="font-size: 13px; color: var(--text-secondary);">
+            To prevent unauthorized guessing, automated online claims are locked for your ID on this item. Please visit <strong id="locked-desk-name"></strong> in person with your <strong>physical REVA ID card</strong> and secondary proof (receipt, serial number, or device unlock) so the custodian can manually verify and release it.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline" style="width: 100%;" onclick="closeClaimModal()">Understood — Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Pre-populated campus found items
+    let foundItems = [
+      {
+        id: 'item-1',
+        title: 'Casio FX-991ES Scientific Calculator',
+        category: 'Electronics',
+        badgeText: 'CASIO FX-991ES',
+        thumbBg: 'linear-gradient(135deg, #dbeafe, #e0f2fe)',
+        locationFound: 'Block 1 — CSE Lab 2 (3rd Floor)',
+        holdingDesk: 'Block 1 Designated Lab — CSE Lab 1 (Ground Floor)',
+        custodyType: 'Block Lab',
+        timeLogged: '1 hour ago',
+        status: 'Unclaimed',
+        privacyBlur: false,
+        verificationMode: 'Blind Feature Check',
+        question: 'Describe the sticker or custom mark placed on the back cover of this calculator.',
+        acceptedKeywords: ['nasa', 'batman', 'blue sticker', 'sticker'],
+        hint: 'Demo Clue: Type "NASA" or "Batman".',
+        attemptsBySrn: {},
+        lockedBySrn: {},
+        claimedBy: null,
+        claimantDetails: null,
+        closedBy: null
+      },
+      {
+        id: 'item-2',
+        title: 'Brand-New Casio FX-991EX (Unmarked)',
+        category: 'Electronics',
+        badgeText: 'NEW / UNMARKED',
+        thumbBg: 'linear-gradient(135deg, #fef3c7, #ffedd5)',
+        locationFound: 'Block 2 — Lecture Hall 204',
+        holdingDesk: 'Block 2 Designated Lab — ECE Lab 201 (1st Floor)',
+        custodyType: 'Block Lab',
+        timeLogged: '3 hours ago',
+        status: 'Unclaimed',
+        privacyBlur: false,
+        verificationMode: 'Brand-New / Unmarked Fallback',
+        question: 'No physical scratches detected. State EITHER the last calculation in replay memory OR the exact bench row where it was left.',
+        acceptedKeywords: ['row 4', '4th row', 'sin(45)', 'matrix'],
+        hint: 'Demo Clue: Type "Row 4" or "sin(45)".',
+        attemptsBySrn: {},
+        lockedBySrn: {},
+        claimedBy: null,
+        claimantDetails: null,
+        closedBy: null
+      },
+      {
+        id: 'item-3',
+        title: 'Student ID Card',
+        category: 'ID Cards',
+        badgeText: 'REVA ID CARD',
+        thumbBg: 'linear-gradient(135deg, #d1fae5, #ccfbf1)',
+        locationFound: 'Near Main Canteen (Outdoor Seating)',
+        holdingDesk: 'Central Campus Lost & Found Office (Admin Block Ground Floor)',
+        custodyType: 'Central Office',
+        timeLogged: '45 mins ago',
+        status: 'Unclaimed',
+        privacyBlur: true,
+        cardSrn: 'AUTO_MATCH',
+        verificationMode: 'OCR ID Auto-Match',
+        question: 'OCR matched this ID card to your logged-in REVA SSO profile. Enter your Department (e.g., CSE) or your SRN to confirm.',
+        acceptedKeywords: ['cse', 'ece', 'ise', 'aiml', 'mech', 'btech'],
+        hint: 'Demo Clue: Type "CSE" or your logged-in SRN.',
+        attemptsBySrn: {},
+        lockedBySrn: {},
+        claimedBy: null,
+        claimantDetails: null,
+        closedBy: null
+      },
+      {
+        id: 'item-4',
+        title: 'SanDisk 32GB USB 3.0 Drive',
+        category: 'Electronics',
+        badgeText: 'SANDISK 32GB',
+        thumbBg: 'linear-gradient(135deg, #e0e7ff, #f3e8ff)',
+        locationFound: 'Block 3 — Seminar Hall',
+        holdingDesk: 'Block 3 Designated Lab — CAD/CAM Lab 102',
+        custodyType: 'Block Lab',
+        timeLogged: 'Yesterday, 4:30 PM',
+        status: 'Unclaimed',
+        privacyBlur: true,
+        verificationMode: 'USB Drive Content Check',
+        question: 'Name at least one folder or project file saved inside this USB drive.',
+        acceptedKeywords: ['dbms', 'design thinking', 'idt', 'resume', 'notes'],
+        hint: 'Demo Clue: Type "DBMS" or "Design Thinking".',
+        attemptsBySrn: {},
+        lockedBySrn: {},
+        claimedBy: null,
+        claimantDetails: null,
+        closedBy: null
+      },
+      {
+        id: 'item-5',
+        title: 'Boat Airdopes 141 Case',
+        category: 'Bags & Wallets',
+        badgeText: 'BOAT AIRDOPES 141',
+        thumbBg: 'linear-gradient(135deg, #f1f5f9, #e2e8f0)',
+        locationFound: 'Main Gate Bus Bay / Parking Walkway',
+        holdingDesk: 'Central Campus Lost & Found Office (Admin Block Ground Floor)',
+        custodyType: 'Central Office',
+        timeLogged: 'Yesterday, 1:15 PM',
+        status: 'Unclaimed',
+        privacyBlur: false,
+        verificationMode: 'Blind Feature Check',
+        question: 'What color silicone protective cover or keychain is attached to the charging case?',
+        acceptedKeywords: ['black', 'spiderman', 'marvel', 'red', 'keychain'],
+        hint: 'Demo Clue: Type "Black" or "Spiderman".',
+        attemptsBySrn: {},
+        lockedBySrn: {},
+        claimedBy: null,
+        claimantDetails: null,
+        closedBy: null
+      }
+    ];
+
+    let watchAlerts = ['Casio Calculator', 'Blue Backpack'];
+    let currentUser = null; // { role: 'student' | 'faculty' | 'custodian', name, srn, email, desk?, karma }
+    let pendingActionAfterLogin = null;
+    let currentLoginRole = 'student';
+    let roleFormCache = {
+      student: { name: '', id: '', email: '' },
+      faculty: { name: '', id: '', email: '' },
+      custodian: { name: '', id: '', email: '', desk: 'All' }
+    };
+    let activeStatusTab = 'All';
+    let activeClaimItemId = null;
+    let fwHasIdentifiers = false;
+
+    const BLOCK_LAB_DIRECTORY = [
+      { keys: ['block 1', 'b1', 'cse block'], labName: 'Block 1 Designated Lab — CSE Lab 1 (Ground Floor)' },
+      { keys: ['block 2', 'b2', 'ece block'], labName: 'Block 2 Designated Lab — ECE Lab 201 (1st Floor)' },
+      { keys: ['block 3', 'b3', 'mech block'], labName: 'Block 3 Designated Lab — CAD/CAM Lab 102' },
+      { keys: ['block 4', 'b4', 'science block'], labName: 'Block 4 Designated Lab — Physics & Chemistry Lab 105' }
+    ];
+    const CENTRAL_OFFICE_NAME = 'Central Campus Lost & Found Office (Admin Block Ground Floor)';
+
+    function isCampusMember(user) {
+      return Boolean(user && (user.role === 'student' || user.role === 'faculty'));
+    }
+
+    function showToast(message, variant = 'blue') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `toast ${variant === 'emerald' ? 'toast-emerald' : variant === 'amber' ? 'toast-amber' : variant === 'rose' ? 'toast-rose' : ''}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    // View Navigation
+    function switchView(viewName) {
+      if (currentUser && currentUser.role === 'custodian' && viewName !== 'staff') {
+        viewName = 'staff';
+      }
+
+      if (viewName === 'found' && !isCampusMember(currentUser)) {
+        pendingActionAfterLogin = () => switchView('found');
+        openLoginModal('student');
+        showToast('Please sign in with your Student or Faculty REVA email (@reva.edu.in) to log a found item.', 'amber');
+        return;
+      }
+      if (viewName === 'staff' && (!currentUser || currentUser.role !== 'custodian')) {
+        pendingActionAfterLogin = () => switchView('staff');
+        openLoginModal('custodian');
+        showToast('Please sign in as a Custodian to open the Custody Desk.', 'amber');
+        return;
+      }
+
+      ['home', 'lost', 'found', 'staff'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      const subnav = document.getElementById('inner-subnav');
+      const subnavBackBtn = document.getElementById('subnav-back-btn');
+      const subnavTabs = document.getElementById('subnav-tabs');
+
+      if (viewName === 'home') {
+        subnav.classList.add('hidden');
+      } else if (currentUser && currentUser.role === 'custodian') {
+        subnav.classList.add('hidden');
+        subnavBackBtn.classList.add('hidden');
+        subnavTabs.classList.add('hidden');
+      } else {
+        subnav.classList.remove('hidden');
+        subnavBackBtn.classList.remove('hidden');
+        subnavTabs.classList.remove('hidden');
+        ['lost', 'found', 'staff'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('active', t === viewName);
+        });
+      }
+
+      if (viewName === 'lost') {
+        syncAuthUI();
+        renderItems();
+        renderWatchAlerts();
+      } else if (viewName === 'staff') {
+        renderStaffDesk();
+      }
+    }
+
+    // REVA University Email Domain Validation
+    function validateRevaEmail(email) {
+      const revaDomainPattern = /^[a-z0-9._%+-]+@([a-z0-9-]+\.)?reva\.edu\.in$/i;
+      return revaDomainPattern.test(email.trim());
+    }
+
+    // Login Modal Controls (Student, Faculty, Custodian)
+    function saveCurrentLoginDraft() {
+      const nameEl = document.getElementById('login-name');
+      const idEl = document.getElementById('login-id');
+      const emailEl = document.getElementById('login-email');
+      const deskEl = document.getElementById('login-staff-desk');
+      if (!nameEl || !idEl || !emailEl) return;
+
+      roleFormCache[currentLoginRole] = {
+        name: nameEl.value,
+        id: idEl.value,
+        email: emailEl.value,
+        ...(currentLoginRole === 'custodian' && deskEl ? { desk: deskEl.value } : {})
+      };
+    }
+
+    function openLoginModal(role = 'student') {
+      currentLoginRole = role;
+      setLoginRole(role, false);
+      document.getElementById('login-email-error').classList.add('hidden');
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      saveCurrentLoginDraft();
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function setLoginRole(role, shouldSavePrevious = true) {
+      if (shouldSavePrevious && currentLoginRole !== role) {
+        saveCurrentLoginDraft();
+      }
+      currentLoginRole = role;
+      ['student', 'faculty', 'custodian'].forEach(r => {
+        document.getElementById(`login-tab-${r}`).classList.toggle('active', r === role);
+      });
+
+      const saved = roleFormCache[role] || { name: '', id: '', email: '', desk: 'All' };
+      document.getElementById('login-name').value = saved.name || '';
+      document.getElementById('login-id').value = saved.id || '';
+      document.getElementById('login-email').value = saved.email || '';
+      document.getElementById('login-email-error').classList.add('hidden');
+      if (role === 'custodian') {
+        document.getElementById('login-staff-desk').value = saved.desk || 'All';
+      }
+
+      const isCustodian = role === 'custodian';
+      const isFaculty = role === 'faculty';
+
+      document.getElementById('login-modal-title').textContent = isCustodian
+        ? 'Custodian Desk Login'
+        : isFaculty
+        ? 'Faculty Campus SSO Login'
+        : 'Student Campus SSO Login';
+
+      document.getElementById('login-modal-sub').textContent = isCustodian
+        ? 'Sign in as a Lab/Office Custodian to verify claimant IDs and manage item handovers.'
+        : isFaculty
+        ? 'Sign in with your Faculty ID to report found items or claim lost belongings.'
+        : 'Sign in with your Student SRN to report found items or claim lost belongings.';
+
+      document.getElementById('login-id-label').textContent = isCustodian
+        ? 'Custodian Employee ID *'
+        : isFaculty
+        ? 'Faculty ID *'
+        : 'SRN / Registration Number *';
+
+      document.getElementById('login-id').placeholder = isCustodian
+        ? 'e.g., CUST-CSE-01'
+        : isFaculty
+        ? 'e.g., FAC-CSE-104'
+        : 'e.g., R25EF001';
+
+      document.getElementById('login-staff-desk-wrap').classList.toggle('hidden', !isCustodian);
+      document.getElementById('login-submit-btn').textContent = isCustodian
+        ? 'Sign In to Custodian Dashboard →'
+        : isFaculty
+        ? 'Sign In as Faculty →'
+        : 'Sign In as Student →';
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('login-name').value.trim();
+      const srn = document.getElementById('login-id').value.trim().toUpperCase();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const emailError = document.getElementById('login-email-error');
+
+      if (!validateRevaEmail(email)) {
+        emailError.classList.remove('hidden');
+        return;
+      }
+      emailError.classList.add('hidden');
+      saveCurrentLoginDraft();
+
+      currentUser = {
+        role: currentLoginRole,
+        name,
+        srn,
+        email,
+        desk: currentLoginRole === 'custodian' ? document.getElementById('login-staff-desk').value : null,
+        karma: 40
+      };
+
+      closeLoginModal();
+      syncAuthUI();
+      showToast(`Signed in as ${name} (${srn}) via REVA Campus SSO.`, 'emerald');
+
+      if (currentUser.role === 'custodian') {
+        pendingActionAfterLogin = null;
+        if (currentUser.desk) {
+          document.getElementById('staff-desk-filter').value = currentUser.desk;
+        }
+        switchView('staff');
+      } else if (pendingActionAfterLogin) {
+        const next = pendingActionAfterLogin;
+        pendingActionAfterLogin = null;
+        next();
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      pendingActionAfterLogin = null;
+      syncAuthUI();
+      switchView('home');
+      showToast('Signed out of REVA Campus SSO.', 'blue');
+    }
+
+    function syncAuthUI() {
+      const modeBadge = document.getElementById('auth-mode-badge');
+      const modeDesc = document.getElementById('auth-mode-desc');
+      const stripActions = document.getElementById('auth-strip-actions');
+      const loginBtn = document.getElementById('header-login-btn');
+      const watchBtn = document.getElementById('header-watch-btn');
+      const userPill = document.getElementById('header-user-pill');
+      const ocrBanner = document.getElementById('ocr-banner');
+
+      if (!currentUser) {
+        modeBadge.className = 'mode-pill mode-guest';
+        modeBadge.textContent = '● Guest Browsing Mode';
+        modeDesc.textContent = 'Students & Faculty can report or claim items; Custodians can log in to verify physical ID handovers and close tickets.';
+        stripActions.classList.remove('hidden');
+        loginBtn.classList.remove('hidden');
+        watchBtn.classList.remove('hidden');
+        userPill.classList.add('hidden');
+        if (ocrBanner) ocrBanner.classList.add('hidden');
+        return;
+      }
+
+      stripActions.classList.add('hidden');
+      loginBtn.classList.add('hidden');
+      userPill.classList.remove('hidden');
+
+      if (isCampusMember(currentUser)) {
+        watchBtn.classList.remove('hidden');
+        const roleLabel = currentUser.role === 'faculty' ? 'Faculty SSO' : 'Student SSO';
+        const verifiedRoleText = currentUser.role === 'faculty' ? 'Verified REVA Faculty' : 'Verified REVA Student';
+
+        modeBadge.className = 'mode-pill mode-student';
+        modeBadge.textContent = `● ${roleLabel}: ${currentUser.name} (${currentUser.srn})`;
+        modeDesc.textContent = `${verifiedRoleText} • ${currentUser.email} • ${currentUser.karma} Karma Points`;
+        document.getElementById('header-user-label').textContent = `${currentUser.name} • ${currentUser.srn} (${currentUser.karma}★)`;
+
+        const releasedItem = foundItems.find(
+          item =>
+            item.status === 'Handover Released' &&
+            item.claimantDetails &&
+            item.claimantDetails.srn === currentUser.srn
+        );
+        const idCardItem = foundItems.find(
+          item =>
+            item.category === 'ID Cards' &&
+            item.status === 'Unclaimed' &&
+            (item.cardSrn === 'AUTO_MATCH' || item.cardSrn === currentUser.srn)
+        );
+
+        if (releasedItem && ocrBanner) {
+          document.getElementById('ocr-banner-tag').textContent = 'Step 2: Custodian Verified Handover';
+          document.getElementById('ocr-banner-tag').style.background = 'var(--emerald-600)';
+          document.getElementById('ocr-banner-msg').innerHTML = `
+            Custodian <strong>${releasedItem.closedBy || 'Desk Officer'}</strong> verified your REVA ID at <strong>${releasedItem.holdingDesk}</strong> for <strong>${releasedItem.title}</strong>. Please confirm that you have collected your item!
+          `;
+          const claimBtn = document.getElementById('ocr-claim-btn');
+          claimBtn.textContent = 'Confirm Item Collected (+25 Karma) ✓';
+          claimBtn.onclick = () => confirmStudentReceipt(releasedItem.id);
+          ocrBanner.classList.remove('hidden');
+        } else if (idCardItem && ocrBanner) {
+          document.getElementById('ocr-banner-tag').textContent = 'OCR ID Card Auto-Match';
+          document.getElementById('ocr-banner-tag').style.background = 'var(--primary-900)';
+          document.getElementById('ocr-banner-msg').innerHTML = `
+            A <strong>REVA ID Card</strong> matching your ID (<span style="font-family: var(--font-mono); font-weight: 700; color: var(--primary-900);">${currentUser.srn}</span>) was found at <strong>${idCardItem.locationFound}</strong> and is submitted at <strong>${idCardItem.holdingDesk}</strong>.
+          `;
+          const claimBtn = document.getElementById('ocr-claim-btn');
+          claimBtn.textContent = 'Verify & Claim ID →';
+          claimBtn.onclick = () => openClaimModal(idCardItem.id);
+          ocrBanner.classList.remove('hidden');
+        } else if (ocrBanner) {
+          ocrBanner.classList.add('hidden');
+        }
+      } else {
+        watchBtn.classList.add('hidden');
+        modeBadge.className = 'mode-pill mode-staff';
+        modeBadge.textContent = `● Custodian: ${currentUser.name} (${currentUser.srn})`;
+        modeDesc.textContent = `Authorized Custody Desk • ${currentUser.email}`;
+        document.getElementById('header-user-label').textContent = `Custodian: ${currentUser.name} (${currentUser.srn})`;
+        if (ocrBanner) ocrBanner.classList.add('hidden');
+      }
+    }
+
+    // Two-Tier Smart Drop-Off Routing Engine
+    function evaluateLocationSuggestion(rawLocation) {
+      const text = rawLocation.trim().toLowerCase();
+      if (!text) return null;
+
+      for (const entry of BLOCK_LAB_DIRECTORY) {
+        if (entry.keys.some(k => text.includes(k))) {
+          return { type: 'Block Lab', destination: entry.labName };
+        }
+      }
+      if (/\b(block|room|classroom|floor|lab|corridor|hall)\b/i.test(text) && !text.includes('outside')) {
+        return { type: 'Block Lab', destination: 'Block 1 Designated Lab — CSE Lab 1 (Ground Floor)' };
+      }
+      return { type: 'Central Office', destination: CENTRAL_OFFICE_NAME };
+    }
+
+    function updateRoutingPreview() {
+      const loc = document.getElementById('fw-location').value;
+      const box = document.getElementById('routing-preview-box');
+      const select = document.getElementById('fw-custody-select');
+      const suggestion = evaluateLocationSuggestion(loc);
+
+      if (!suggestion) {
+        box.className = 'routing-box';
+        box.innerHTML = '<strong>Smart Drop-Off Suggestion:</strong> Start typing where you found the item above to see whether it routes to a <strong>Block Designated Lab</strong> or the <strong>Central Lost &amp; Found Office</strong>.';
+        return;
+      }
+
+      select.value = suggestion.destination;
+      if (suggestion.type === 'Block Lab') {
+        box.className = 'routing-box routing-lab';
+        box.innerHTML = `<strong>Indoor Block Location Detected &rarr;</strong> Drop off at <strong>${suggestion.destination}</strong> for convenient between-class pickup.`;
+      } else {
+        box.className = 'routing-box routing-central';
+        box.innerHTML = `<strong>Common / Outdoor Area Detected &rarr;</strong> Drop off at <strong>${suggestion.destination}</strong>.`;
+      }
+    }
+
+    // Conditional Significant Marks / Identifiers Toggle
+    function setFwHasIdentifiers(hasId) {
+      fwHasIdentifiers = hasId;
+      document.getElementById('btn-id-yes').className = hasId ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('btn-id-no').className = !hasId ? 'btn btn-primary' : 'btn btn-outline';
+      const wrap = document.getElementById('fw-identifier-fields');
+      const qInput = document.getElementById('fw-question');
+      const kInput = document.getElementById('fw-keywords');
+
+      if (hasId) {
+        wrap.classList.remove('hidden');
+        qInput.required = true;
+        kInput.required = true;
+      } else {
+        wrap.classList.add('hidden');
+        qInput.required = false;
+        kInput.required = false;
+      }
+    }
+
+    function handleFoundWorkspaceSubmit(e) {
+      e.preventDefault();
+      if (!isCampusMember(currentUser)) {
+        openLoginModal('student');
+        return;
+      }
+
+      const title = document.getElementById('fw-title').value.trim();
+      const category = document.getElementById('fw-category').value;
+      const locationFound = document.getElementById('fw-location').value.trim();
+      const holdingDesk = document.getElementById('fw-custody-select').value;
+      const privacyBlur = document.getElementById('fw-blur').checked;
+      const custodyType = holdingDesk.includes('Central Campus') ? 'Central Office' : 'Block Lab';
+
+      let question = 'No distinguishing marks reported by finder. Please provide purchase proof, serial number, or exact appearance details for desk verification.';
+      let acceptedKeywords = [title.toLowerCase().split(' ')[0], 'confirm', 'mine'];
+      let verificationMode = 'No Identifiers — Desk Verification';
+
+      if (fwHasIdentifiers) {
+        question = document.getElementById('fw-question').value.trim();
+        acceptedKeywords = document.getElementById('fw-keywords').value
+          .split(',')
+          .map(k => k.trim().toLowerCase())
+          .filter(Boolean);
+        verificationMode = 'Blind Feature Check';
+      }
+
+      const newItem = {
+        id: 'item-' + Date.now(),
+        title,
+        category,
+        badgeText: title.slice(0, 18).toUpperCase(),
+        thumbBg: custodyType === 'Block Lab' ? 'linear-gradient(135deg, #dbeafe, #e0f2fe)' : 'linear-gradient(135deg, #fef3c7, #ffedd5)',
+        locationFound,
+        holdingDesk,
+        custodyType,
+        timeLogged: 'Just now',
+        status: 'Unclaimed',
+        privacyBlur,
+        verificationMode,
+        question,
+        acceptedKeywords,
+        hint: fwHasIdentifiers ? `Expected clue keywords: ${acceptedKeywords.join(', ')}` : 'Unmarked item — verified in person at the holding desk.',
+        attemptsBySrn: {},
+        lockedBySrn: {},
+        claimedBy: null,
+        claimantDetails: null,
+        closedBy: null
+      };
+
+      foundItems.unshift(newItem);
+      currentUser.karma += 15;
+      syncAuthUI();
+
+      const matchedAlert = watchAlerts.find(kw => title.toLowerCase().includes(kw.toLowerCase()));
+      if (matchedAlert) {
+        showToast(`Watch Alert Triggered ("${matchedAlert}"): "${title}" logged at ${holdingDesk}!`, 'amber');
+      } else {
+        showToast(`Found item logged! Please deposit it at ${holdingDesk}. (+15 Karma Points)`, 'emerald');
+      }
+
+      e.target.reset();
+      setFwHasIdentifiers(false);
+      updateRoutingPreview();
+      switchView('lost');
+    }
+
+    // Status Tab & Item Rendering ("I Lost Something")
+    function setStatusTab(tab) {
+      activeStatusTab = tab;
+      ['All', 'Unclaimed', 'Returned'].forEach(t => {
+        document.getElementById(`status-tab-${t}`).classList.toggle('active', t === tab);
+      });
+      renderItems();
+    }
+
+    function getAttemptsLeft(item) {
+      if (!currentUser) return 4;
+      return item.attemptsBySrn[currentUser.srn] ?? 4;
+    }
+
+    function isItemLockedForUser(item) {
+      if (!currentUser) return false;
+      return Boolean(item.lockedBySrn[currentUser.srn]);
+    }
+
+    function renderItems() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+      const custody = document.getElementById('custody-filter').value;
+
+      const unclaimedCount = foundItems.filter(i => i.status === 'Unclaimed').length;
+      const pendingCount = foundItems.filter(i => i.status === 'Claim Pending' || i.status === 'Handover Released').length;
+      const returnedCount = 14 + foundItems.filter(i => i.status === 'Returned').length;
+
+      document.getElementById('stat-total').textContent = foundItems.length;
+      document.getElementById('stat-unclaimed').textContent = unclaimedCount;
+      document.getElementById('stat-pending').textContent = pendingCount;
+      document.getElementById('stat-returned').textContent = returnedCount;
+
+      const filtered = foundItems.filter(item => {
+        const matchesQuery =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.locationFound.toLowerCase().includes(query) ||
+          item.holdingDesk.toLowerCase().includes(query);
+        const matchesCat = cat === 'All' || item.category === cat;
+        const matchesCustody = custody === 'All' || item.custodyType === custody;
+        const matchesStatus =
+          activeStatusTab === 'All' ||
+          (activeStatusTab === 'Unclaimed' && item.status === 'Unclaimed') ||
+          (activeStatusTab === 'Returned' && item.status === 'Returned');
+        return matchesQuery && matchesCat && matchesCustody && matchesStatus;
+      });
+
+      document.getElementById('showing-count').textContent = `Showing ${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('items-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 36px; background: #fff; border: 1px dashed var(--border-medium); border-radius: 16px; color: var(--text-secondary);">No matching found items. Try clearing filters or adding a Watch Alert below.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isLocked = isItemLockedForUser(item);
+        let statusPill = `<span class="pill pill-unclaimed">Unclaimed</span>`;
+        if (isLocked) {
+          statusPill = `<span class="pill pill-locked">Locked (4 Failed)</span>`;
+        } else if (item.status === 'Claim Pending') {
+          statusPill = `<span class="pill pill-pending">Step 1: Awaiting Custodian ID Check</span>`;
+        } else if (item.status === 'Handover Released') {
+          statusPill = `<span class="pill pill-pending" style="background: var(--primary-50); color: var(--primary-600); border-color: var(--primary-100);">Step 2: Confirm Collection</span>`;
+        } else if (item.status === 'Returned') {
+          statusPill = `<span class="pill pill-returned">Returned &amp; Confirmed</span>`;
+        }
+
+        let actionButton = '';
+        if (item.status === 'Returned') {
+          actionButton = `<button type="button" class="btn btn-outline" disabled style="width: 100%; opacity: 0.65;">Returned &amp; Confirmed ✓</button>`;
+        } else if (isLocked) {
+          actionButton = `<button type="button" class="btn btn-danger-outline" style="width: 100%;" onclick="openClaimModal('${item.id}')">Locked — View Desk Instructions</button>`;
+        } else if (item.status === 'Handover Released') {
+          const isMyRelease = currentUser && item.claimantDetails && item.claimantDetails.srn === currentUser.srn;
+          actionButton = isMyRelease
+            ? `<button type="button" class="btn btn-emerald" style="width: 100%;" onclick="confirmStudentReceipt('${item.id}')">Confirm Item Collected (+25 Karma) ✓</button>`
+            : `<button type="button" class="btn btn-outline" disabled style="width: 100%; opacity: 0.75;">Released to Verified Owner</button>`;
+        } else if (item.status === 'Claim Pending') {
+          actionButton = `<button type="button" class="btn btn-outline" style="width: 100%;" onclick="openClaimModal('${item.id}')">Awaiting Custodian Verification</button>`;
+        } else {
+          actionButton = `<button type="button" class="btn btn-primary" style="width: 100%;" onclick="openClaimModal('${item.id}')">Claim This Item</button>`;
+        }
+
+        return `
+          <article class="item-card">
+            <div class="item-thumb" style="background: ${item.thumbBg};">
+              <div style="display: flex; justify-content: space-between; align-items: center; z-index: 2;">
+                <span style="background: rgba(255,255,255,0.92); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;">${item.category}</span>
+                ${statusPill}
+              </div>
+              <div class="${item.privacyBlur ? 'blur-layer' : ''}" style="text-align: center; margin: auto 0; font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--primary-900); letter-spacing: 0.06em;">
+                ${item.badgeText}
+              </div>
+              ${item.privacyBlur ? '<span class="blur-badge">👁 Privacy Blur</span>' : ''}
+            </div>
+
+            <div class="item-body">
+              <div>
+                <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">${item.title}</h3>
+                <span class="pill pill-unclaimed" style="font-size: 10.5px;">✓ ${item.verificationMode}</span>
+                <div class="meta-list">
+                  <div class="meta-row"><span>📍</span><span>Found at: <strong>${item.locationFound}</strong></span></div>
+                  <div class="meta-row"><span>🏛️</span><span>Submitted at: <strong>${item.holdingDesk}</strong></span></div>
+                  <div class="meta-row"><span>🕒</span><span>Logged: ${item.timeLogged}</span></div>
+                </div>
+              </div>
+              ${actionButton}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Watch Alerts
+    function renderWatchAlerts() {
+      document.getElementById('watch-count-badge').textContent = watchAlerts.length;
+      const container = document.getElementById('watch-alerts-chips');
+      container.innerHTML = watchAlerts
+        .map(
+          (kw, idx) => `
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--amber-50); border: 1px solid var(--amber-100); font-size: 12.5px; font-weight: 700; color: #92400e;">
+            🔔 "${kw}" • Searching...
+            <button type="button" onclick="removeWatchAlert(${idx})" style="border: none; background: transparent; cursor: pointer; font-weight: 800; color: #92400e;">✕</button>
+          </span>
+        `
+        )
+        .join('');
+    }
+
+    function handleAddWatchAlert(e) {
+      e.preventDefault();
+      const input = document.getElementById('watch-keyword-input');
+      const kw = input.value.trim();
+      if (!kw) return;
+      watchAlerts.push(kw);
+      input.value = '';
+      renderWatchAlerts();
+      showToast(`Watch Alert created for "${kw}".`, 'amber');
+    }
+
+    function removeWatchAlert(index) {
+      watchAlerts.splice(index, 1);
+      renderWatchAlerts();
+    }
+
+    // 4-Attempt Ownership Verification Modal & 2-Step Confirmation
+    function openClaimModal(itemId) {
+      if (!isCampusMember(currentUser)) {
+        pendingActionAfterLogin = () => openClaimModal(itemId);
+        openLoginModal('student');
+        showToast('Sign in with your Student or Faculty REVA email (@reva.edu.in) to claim this item.', 'amber');
+        return;
+      }
+
+      const item = foundItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      activeClaimItemId = itemId;
+      document.getElementById('claim-modal-item-title').textContent = `${item.title} • Held at ${item.holdingDesk}`;
+
+      const stepChallenge = document.getElementById('claim-step-challenge');
+      const stepOtp = document.getElementById('claim-step-otp');
+      const stepLocked = document.getElementById('claim-step-locked');
+
+      stepChallenge.classList.add('hidden');
+      stepOtp.classList.add('hidden');
+      stepLocked.classList.add('hidden');
+
+      const isLocked = isItemLockedForUser(item);
+      const attemptsLeft = getAttemptsLeft(item);
+
+      if (isLocked || attemptsLeft <= 0) {
+        document.getElementById('locked-desk-name').textContent = item.holdingDesk;
+        stepLocked.classList.remove('hidden');
+      } else if (item.status === 'Claim Pending' || item.status === 'Handover Released') {
+        document.getElementById('otp-desk-name').textContent = item.holdingDesk;
+        document.getElementById('claim-pass-srn').textContent = item.claimedBy || currentUser.srn;
+        document.getElementById('otp-code-display').textContent = `AWAITING CUSTODIAN • ${currentUser.srn}`;
+        stepOtp.classList.remove('hidden');
+      } else {
+        document.getElementById('claim-mode-label').textContent = item.verificationMode;
+        document.getElementById('claim-attempts-pill').textContent = `${attemptsLeft} Attempt${attemptsLeft === 1 ? '' : 's'} Left`;
+        document.getElementById('claim-question-text').textContent = item.question;
+        document.getElementById('claim-answer-input').value = '';
+        document.getElementById('claim-feedback-msg').classList.add('hidden');
+        document.getElementById('claim-demo-hint').classList.add('hidden');
+        document.getElementById('claim-demo-hint').textContent = item.hint;
+        stepChallenge.classList.remove('hidden');
+      }
+
+      document.getElementById('claim-modal').classList.remove('hidden');
+    }
+
+    function closeClaimModal() {
+      document.getElementById('claim-modal').classList.add('hidden');
+    }
+
+    function toggleDemoHint() {
+      document.getElementById('claim-demo-hint').classList.toggle('hidden');
+    }
+
+    function handleVerifyAnswer(e) {
+      e.preventDefault();
+      if (!currentUser || !activeClaimItemId) return;
+
+      const item = foundItems.find(i => i.id === activeClaimItemId);
+      if (!item) return;
+
+      const answer = document.getElementById('claim-answer-input').value.trim().toLowerCase();
+      const validKeywords = [...item.acceptedKeywords];
+      if (item.category === 'ID Cards') {
+        validKeywords.push(currentUser.srn.toLowerCase());
+      }
+
+      const matched = validKeywords.some(kw => answer.includes(kw.toLowerCase()));
+
+      if (matched) {
+        item.status = 'Claim Pending';
+        item.claimedBy = `${currentUser.name} (${currentUser.srn})`;
+        item.claimantDetails = {
+          name: currentUser.name,
+          srn: currentUser.srn,
+          email: currentUser.email,
+          verifiedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        document.getElementById('claim-step-challenge').classList.add('hidden');
+        document.getElementById('otp-desk-name').textContent = item.holdingDesk;
+        document.getElementById('claim-pass-srn').textContent = item.claimedBy;
+        document.getElementById('otp-code-display').textContent = `AWAITING CUSTODIAN • ${currentUser.srn}`;
+        document.getElementById('claim-step-otp').classList.remove('hidden');
+
+        renderItems();
+        showToast('Step 1 complete! Visit the holding desk with your REVA ID for custodian release.', 'blue');
+      } else {
+        const currentLeft = getAttemptsLeft(item);
+        const remaining = currentLeft - 1;
+        item.attemptsBySrn[currentUser.srn] = remaining;
+
+        if (remaining <= 0) {
+          item.lockedBySrn[currentUser.srn] = true;
+          document.getElementById('claim-step-challenge').classList.add('hidden');
+          document.getElementById('locked-desk-name').textContent = item.holdingDesk;
+          document.getElementById('claim-step-locked').classList.remove('hidden');
+          renderItems();
+          showToast('4 failed attempts — online claim locked for your ID. Visit desk with ID.', 'rose');
+        } else {
+          const feedback = document.getElementById('claim-feedback-msg');
+          feedback.textContent = `Incorrect clue. ${remaining} attempt${remaining === 1 ? '' : 's'} remaining before online lock.`;
+          feedback.classList.remove('hidden');
+          document.getElementById('claim-attempts-pill').textContent = `${remaining} Attempt${remaining === 1 ? '' : 's'} Left`;
+        }
+      }
+    }
+
+    // Step 2 Confirmation by Student/Faculty after Custodian Release
+    function confirmStudentReceipt(itemId) {
+      if (!currentUser) return;
+      const item = foundItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.status = 'Returned';
+      currentUser.karma += 25;
+
+      syncAuthUI();
+      renderItems();
+      closeClaimModal();
+      showToast(`Collection confirmed! "${item.title}" ticket closed. +25 Karma Points credited!`, 'emerald');
+    }
+
+    // Custodian Desk Panel
+    function renderStaffDesk() {
+      const deskFilter = document.getElementById('staff-desk-filter').value;
+      const tickets = foundItems.filter(item => deskFilter === 'All' || item.holdingDesk === deskFilter);
+      const list = document.getElementById('staff-tickets-list');
+
+      if (tickets.length === 0) {
+        list.innerHTML = `<div style="padding: 28px; text-align: center; color: var(--text-secondary); border: 1px dashed var(--border-medium); border-radius: 14px;">No items currently logged under this holding desk.</div>`;
+        return;
+      }
+
+      list.innerHTML = tickets
+        .map(item => {
+          let statusBadge = `<span class="pill pill-unclaimed">In Custody — Awaiting Owner Claim</span>`;
+          let studentCardHtml = '';
+          let rightControls = `
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+              <span style="font-size: 12px; color: var(--text-secondary);">Waiting for owner online claim...</span>
+              <button type="button" class="btn btn-outline" style="font-size: 12px;" onclick="confirmStaffHandover('${item.id}', true)">
+                Manual ID Check &amp; Force Close
+              </button>
+            </div>
+          `;
+
+          if (item.claimantDetails) {
+            const initials = item.claimantDetails.name
+              .split(' ')
+              .map(n => n[0])
+              .join('')
+              .slice(0, 2)
+              .toUpperCase();
+            studentCardHtml = `
+              <div class="student-id-card">
+                <div class="student-avatar">
+                  <span>${initials}</span>
+                  <span style="font-size: 9px; font-weight: 600; opacity: 0.85; margin-top: 2px;">REVA ID</span>
+                </div>
+                <div style="font-size: 12.5px;">
+                  <div style="font-weight: 800; color: var(--primary-900);">${item.claimantDetails.name}</div>
+                  <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-main); font-weight: 700;">ID / SRN: ${item.claimantDetails.srn}</div>
+                  <div style="color: var(--text-secondary); font-size: 11.5px;">${item.claimantDetails.email}</div>
+                  <div style="color: var(--emerald-600); font-size: 11px; font-weight: 700; margin-top: 2px;">✓ Online Ownership Passed at ${item.claimantDetails.verifiedAt}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (item.status === 'Claim Pending') {
+            statusBadge = `<span class="pill pill-pending">Claim Verified — Ready for ID Check</span>`;
+            rightControls = `
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+                <button type="button" class="btn btn-emerald" onclick="confirmStaffHandover('${item.id}', false)">
+                  Verify Physical ID &amp; Release Item
+                </button>
+              </div>
+            `;
+          } else if (item.status === 'Handover Released') {
+            statusBadge = `<span class="pill pill-pending" style="background: var(--primary-50); color: var(--primary-600); border-color: var(--primary-100);">Released — Awaiting Owner Receipt Confirmation</span>`;
+            rightControls = `
+              <div style="font-size: 12px; color: var(--primary-900); font-weight: 700; text-align: right;">
+                ✓ ID Verified &amp; Released to ${item.claimedBy || 'Verified Owner'}<br/>
+                <span style="font-weight: 500; color: var(--text-secondary);">Waiting for owner to confirm collection in app</span>
+              </div>
+            `;
+          } else if (item.status === 'Returned') {
+            statusBadge = `<span class="pill pill-returned">2-Step Confirmed &amp; Returned</span>`;
+            rightControls = `
+              <div style="font-size: 12px; color: var(--emerald-600); font-weight: 700; text-align: right;">
+                ✓ Collected &amp; Confirmed by ${item.claimedBy || 'Verified Owner'}<br/>
+                <span style="font-weight: 500; color: var(--text-secondary);">Released by ${item.closedBy || 'Custodian'}</span>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="staff-ticket">
+              <div style="flex: 1; min-width: 260px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px;">
+                  <strong style="font-size: 15.5px;">${item.title}</strong>
+                  ${statusBadge}
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-secondary);">
+                  Found at: <strong>${item.locationFound}</strong> • Custody: <strong>${item.holdingDesk}</strong>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+                  Desk Clue: <em>${item.hint}</em>
+                </div>
+                ${studentCardHtml}
+              </div>
+              <div>${rightControls}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function confirmStaffHandover(itemId, isForceOverride = false) {
+      const item = foundItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      if (isForceOverride) {
+        item.status = 'Returned';
+        if (!item.claimedBy) {
+          item.claimedBy = 'In-Person Physical ID Verified';
+        }
+        item.closedBy = currentUser ? `${currentUser.name} (${currentUser.srn})` : 'Custodian';
+        renderStaffDesk();
+        renderItems();
+        showToast(`Physical ID checked! "${item.title}" manually closed by Custodian.`, 'emerald');
+      } else {
+        item.status = 'Handover Released';
+        item.closedBy = currentUser ? `${currentUser.name} (${currentUser.srn})` : 'Custodian';
+        renderStaffDesk();
+        renderItems();
+        showToast(`Physical ID verified! "${item.title}" released—owner prompted to confirm collection.`, 'blue');
+      }
+    }
+
+    // Initialize default view
+    renderItems();
+    renderWatchAlerts();
+  </script>
+</body>
+</html>
