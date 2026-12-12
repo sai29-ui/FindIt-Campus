@@ -71,6 +71,20 @@ A campus-wide digital Lost & Found portal prototype designed for **REVA Universi
 * **Location-to-Custody Mapping:** Matches location keywords (such as `block 1` / `b1` / `cse block`) to designated labs, defaulting to the Central Campus Lost & Found Office.
 * **Four-Attempt Ownership Verification:** Tracks remaining attempts per SRN, locks further attempts once exhausted, and approves matching responses.
 
+  ## Running Locally
+
+No build tools or external dependencies are required—the entire prototype runs in a single self-contained `index.html` file:
+
+```bash
+# Clone the repository
+git clone [https://github.com/sai29-ui/FindIt-Campus.git](https://github.com/sai29-ui/FindIt-Campus.git)
+cd FindIt-Campus
+
+# Open index.html directly in any browser, or run a local server:
+python -m http.server 8000
+´´´
+Then visit http://localhost:8000 in your browser.
+
 ---
 
 
