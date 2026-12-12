@@ -31,12 +31,14 @@ A campus-wide digital Lost & Found portal prototype designed for **REVA Universi
 ## Key Features & Workflows
 
 * **Role-Based Entry Points:** Separates **"I Lost Something"** and **"I Found Something"** actions, alongside a **Custody Desk** workflow for Lab Assistants and Office Staff.
+* **Unified 3-Role Campus SSO Login (`@reva.edu.in`):** Supports Student, Faculty, and Custodian roles with institutional email domain validation (`@reva.edu.in`) and isolated per-role form memory.
 * **Two-Tier Custody Routing:**
   * **Academic Blocks:** Directs found items to a designated nodal laboratory in the relevant block (e.g., Block 1 CSE Lab 1, Block 2 ECE Lab 201, Block 3 CAD/CAM Lab 102).
   * **Common / Outdoor Areas:** Directs items found near canteens, grounds, gates, or parking areas to the **Central Campus Lost & Found Office**.
 * **Search, Filtering & Status Tracking:** Supports keyword search, category and custody drop-off filters, status tabs, and item cards showing category, item title, found location, holding desk, and logged time.
 * **Watch Alerts:** Allows users to subscribe to keywords (such as `"Casio Calculator"` or `"Blue Backpack"`) to spot matching listings.
 * **Privacy & Verification Concepts:** Demonstrates preview blurring for sensitive items (such as Student ID cards or USB drives), an OCR ID auto-match concept, Student SSO and Lab/Staff login forms, ownership checks with a **4-attempt limit**, and staff-verified physical handover before marking items **Returned & Closed**.
+
 
 ---
 
