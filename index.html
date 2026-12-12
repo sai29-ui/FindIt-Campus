@@ -846,6 +846,19 @@
             <strong>Smart Drop-Off Suggestion:</strong> Start typing where you found the item above to see whether it routes to a <strong>Block Designated Lab</strong> or the <strong>Central Lost &amp; Found Office</strong>.
           </div>
 
+          <!-- Found Item Picture Upload with Live Preview -->
+          <div style="padding: 14px; border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 16px; background: #ffffff;">
+            <label class="field-label" style="margin-bottom: 4px;">Upload Picture of Found Item <span style="font-weight: 400; color: var(--text-muted);">(Optional — PNG, JPG, WebP)</span></label>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">Attach a photo of the found belonging. If Privacy Auto-Blur is enabled below, the photo will stay blurred on public listings.</p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+              <input id="fw-photo" type="file" accept="image/*" class="input" style="max-width: 340px; padding: 7px 10px; font-size: 12.5px;" onchange="handleFoundPhotoPreview(event)" />
+              <div id="fw-photo-preview-wrap" class="hidden" style="display: flex; align-items: center; gap: 10px;">
+                <img id="fw-photo-preview-img" src="" alt="Found item preview" style="width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-medium);" />
+                <button type="button" class="btn btn-ghost" style="padding: 5px 10px; font-size: 12px; color: var(--rose-600);" onclick="clearFoundPhoto()">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
           <!-- Privacy Auto-Blur Option -->
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 16px;">
             <div>
@@ -1173,6 +1186,7 @@
     let activeStatusTab = 'All';
     let activeClaimItemId = null;
     let fwHasIdentifiers = false;
+    let fwUploadedPhotoDataUrl = null;
 
     const BLOCK_LAB_DIRECTORY = [
       { keys: ['block 1', 'b1', 'cse block'], labName: 'Block 1 Designated Lab — CSE Lab 1 (Ground Floor)' },
@@ -1526,6 +1540,36 @@
       }
     }
 
+    function handleFoundPhotoPreview(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        clearFoundPhoto();
+        return;
+      }
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (PNG, JPG, or WebP).', 'rose');
+        clearFoundPhoto();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        fwUploadedPhotoDataUrl = ev.target.result;
+        document.getElementById('fw-photo-preview-img').src = fwUploadedPhotoDataUrl;
+        document.getElementById('fw-photo-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearFoundPhoto() {
+      fwUploadedPhotoDataUrl = null;
+      const fileInput = document.getElementById('fw-photo');
+      if (fileInput) fileInput.value = '';
+      const previewWrap = document.getElementById('fw-photo-preview-wrap');
+      if (previewWrap) previewWrap.classList.add('hidden');
+      const previewImg = document.getElementById('fw-photo-preview-img');
+      if (previewImg) previewImg.src = '';
+    }
+
     function handleFoundWorkspaceSubmit(e) {
       e.preventDefault();
       if (!isCampusMember(currentUser)) {
@@ -1558,6 +1602,7 @@
         title,
         category,
         badgeText: title.slice(0, 18).toUpperCase(),
+        photoUrl: fwUploadedPhotoDataUrl,
         thumbBg: custodyType === 'Block Lab' ? 'linear-gradient(135deg, #dbeafe, #e0f2fe)' : 'linear-gradient(135deg, #fef3c7, #ffedd5)',
         locationFound,
         holdingDesk,
@@ -1588,6 +1633,7 @@
       }
 
       e.target.reset();
+      clearFoundPhoto();
       setFwHasIdentifiers(false);
       updateRoutingPreview();
       switchView('lost');
@@ -1681,14 +1727,15 @@
         return `
           <article class="item-card">
             <div class="item-thumb" style="background: ${item.thumbBg};">
-              <div style="display: flex; justify-content: space-between; align-items: center; z-index: 2;">
+              ${item.photoUrl ? `<img src="${item.photoUrl}" alt="${item.title}" class="${item.privacyBlur ? 'blur-layer' : ''}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;" />` : ''}
+              <div style="display: flex; justify-content: space-between; align-items: center; z-index: 2; position: relative;">
                 <span style="background: rgba(255,255,255,0.92); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;">${item.category}</span>
                 ${statusPill}
               </div>
-              <div class="${item.privacyBlur ? 'blur-layer' : ''}" style="text-align: center; margin: auto 0; font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--primary-900); letter-spacing: 0.06em;">
+              ${!item.photoUrl ? `<div class="${item.privacyBlur ? 'blur-layer' : ''}" style="text-align: center; margin: auto 0; font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--primary-900); letter-spacing: 0.06em;">
                 ${item.badgeText}
-              </div>
-              ${item.privacyBlur ? '<span class="blur-badge">👁 Privacy Blur</span>' : ''}
+              </div>` : ''}
+              ${item.privacyBlur ? '<span class="blur-badge" style="z-index: 2;">👁 Privacy Blur</span>' : ''}
             </div>
 
             <div class="item-body">
